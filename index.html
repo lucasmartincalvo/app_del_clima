@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Clima</title>
+    <link rel="stylesheet" href="styleClima.css">
+</head>
+<body>
+    <div class="titulo">
+        <h1>App Clima</h1>
+        <img src="img/default.png" alt="">
+    </div> 
+    <div class="barraBusqueda">
+        <Input type="text" id="ciudad" placeholder="Escriba la ciudad"></Input>
+        <img id="buscar" src="img/search.png" alt="">
+    </div> 
+    <div class="datos">
+        <h1 class="ciudad" id="city"></h1>
+        <img class="imgClima" id="imagenClima" src="" alt="">
+        <h1 class="temp" id="temp"></h1>
+        <h3 class="minmax" id="minmax"></h3> 
+        <div class="adicional">
+            <img class="hum-img"  id="hum-img" src="img/humidity.png" alt="">
+            <h3 class="humedad" id="humedad"></h3>
+            <img class="viento-img" id="viento-img" src="img/wind.png" alt="">
+            <h3 class="viento" id="viento"></h3>
+        </div>
+    </div>
+
+    <script src="scriptCLIMA.js"></script>
+</body>
+    
+</html>
