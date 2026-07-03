@@ -12,52 +12,47 @@
         }
     });
 
-    async function buscarCiudad() {
-        const apikey = `62ebb221b69e09b3b8eadfac80910dad`;
-        const ciudad = document.getElementById("ciudad").value;
-        const URL = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apikey}&units=metric`;
-        
-        if (ciudad.trim() === "") {
+async function buscarCiudad() {
+    const apikey = `62ebb221b69e09b3b8eadfac80910dad`;
+    const ciudad = document.getElementById("ciudad").value.trim();
+
+    if (ciudad === "") {
         alert("Escriba una ciudad");
         return;
     }
-        
-        console.log(ciudad);
-            
+
+    const URL = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apikey}&units=metric`;
+
+    try {
         const respuesta = await fetch(URL);
         const datos = await respuesta.json();
+
         if (datos.cod !== 200) {
-        alert(datos.message);
-        return;
+            document.getElementById("error").textContent = "Ciudad no encontrada";
+            document.getElementsByClassName("datos")[0].style.display = "none";
+            return;
         }
         
-    console.log(datos);
+        document.getElementById("error").textContent = "";
+        document.getElementById("city").textContent = `${datos.name}, ${datos.sys.country}`;
+        document.getElementById("temp").textContent = `${Math.round(datos.main.temp)}°C`;
+        document.getElementById("minmax").textContent =
+            `min: ${Math.round(datos.main.temp_min)}°C  max: ${Math.round(datos.main.temp_max)}°C`;
+        document.getElementById("humedad").textContent = `${datos.main.humidity}%`;
+        document.getElementById("viento").textContent = `${datos.wind.speed} km/h`;
 
-
-
-    document.getElementById("city").textContent = datos.name + ", "+ datos.sys.country ;
-    document.getElementById("temp").textContent = `${Math.round(datos.main.temp)}°C`;
-    document.getElementById("minmax").textContent = `min: ${Math.round(datos.main.temp_min)} °C     max: ${Math.round(datos.main.temp_max)}°C` 
-    document.getElementById("humedad").textContent = datos.main.humidity + "%";
-    document.getElementById("viento").textContent = datos.wind.speed + "km/h";
-
-
-        
         const condicion = datos.weather[0].main;
-        console.log(condicion);
+        actualizarImagenClima(condicion);
+        document.getElementById("hum-img").style.display = "block";
+        document.getElementById("viento-img").style.display = "block";
 
-    
-    actualizarImagenClima(condicion);
-    const humedadIMG = document.getElementById("hum-img");
-    const vienteIMG = document.getElementById("viento-img");
-    humedadIMG.style.display = 'block';
-    vienteIMG.style.display = 'block';    
-
-
-    document.getElementById("ciudad").value = ""
-    return;
-
+        document.getElementById("ciudad").value = "";
+        localStorage.setItem("ultimaCiudad", ciudad);
+    } catch (error) {
+        console.error(error);
+        alert("Ocurrió un error al buscar el clima");
     }
+}   
 
 function actualizarImagenClima(condicion) {
         const imgClima = document.getElementById('imagenClima');
@@ -89,7 +84,8 @@ function actualizarImagenClima(condicion) {
         }
     }
 
-    window.onload = () => {
-            document.getElementById("ciudad").value = "Buenos Aires"
-            buscarCiudad(); // Ubicación de respaldo
-        }
+   window.onload = () => {
+    const ultimaCiudad = localStorage.getItem("ultimaCiudad") || "Buenos Aires";
+    document.getElementById("ciudad").value = ultimaCiudad;
+    buscarCiudad();
+}
